@@ -13,7 +13,6 @@ import com.pradip.data.mapper.toDomain
 // Fixed timestamps for consistent testing
 private const val FIXED_TIMESTAMP = 1752578729510L
 private const val STALE_TIMESTAMP = FIXED_TIMESTAMP - (2 * 60 * 60 * 1000) // 2 hours ago
-private const val FRESH_TIMESTAMP = FIXED_TIMESTAMP - (30 * 60 * 1000) // 30 minutes ago
 
 
 val PowerStatsTestEntity = PowerStatsEntity(

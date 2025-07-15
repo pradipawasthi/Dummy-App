@@ -48,13 +48,15 @@ fun SuperHeroListScreen(
                 modifier = Modifier
                     .background(RedDark)
                     .fillMaxWidth()
-                    .padding(WindowInsets.statusBars.asPaddingValues()) // ✅ Fix top inset
+                    .padding(WindowInsets.statusBars.asPaddingValues())
                     .padding(8.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
+                    Spacer(modifier = Modifier.width(8.dp))
+
                     SearchBar(
                         query = searchQuery,
                         onQueryChange = viewModel::updateSearchQuery,

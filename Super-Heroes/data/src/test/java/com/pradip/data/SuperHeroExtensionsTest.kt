@@ -1,8 +1,8 @@
 package com.pradip.data
 
 import com.google.common.truth.Truth.assertThat
-import com.pradip.data.remote.Config.MAX_SEARCH_QUERY_LENGTH
-import com.pradip.data.remote.Config.RETRY_ATTEMPTS
+import com.pradip.data.remote.SuperHeroesConfig.MAX_SEARCH_QUERY_LENGTH
+import com.pradip.data.remote.SuperHeroesConfig.RETRY_ATTEMPTS
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith

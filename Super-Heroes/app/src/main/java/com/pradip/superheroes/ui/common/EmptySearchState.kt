@@ -21,7 +21,7 @@ fun EmptySearchState(query: String, modifier: Modifier) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("Oh No!", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.Red)
             Spacer(Modifier.height(8.dp))
-            Text("No results found for \"$query\"", color = Color.Gray, textAlign = TextAlign.Center)
+            Text("No heroes found with the name \"$query\"", color = Color.Gray, textAlign = TextAlign.Center)
         }
     }
 }

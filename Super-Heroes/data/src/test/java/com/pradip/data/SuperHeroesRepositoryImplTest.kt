@@ -2,7 +2,7 @@ package com.pradip.data
 
 import com.google.common.truth.Truth.assertThat
 import com.pradip.data.local.SuperHeroesDao
-import com.pradip.data.remote.Config.MAX_SEARCH_QUERY_LENGTH
+import com.pradip.data.remote.SuperHeroesConfig.MAX_SEARCH_QUERY_LENGTH
 import com.pradip.data.remote.service.ApiService
 import com.pradip.data.repository.SuperHeroesRepositoryImpl
 import io.mockk.*
@@ -35,9 +35,9 @@ class SuperHeroesRepositoryImplTest {
         clearAllMocks()
     }
 
-    // getAllSuperheroes Tests
+    // getAllSuperHeroes Tests
     @Test
-    fun `getAllSuperheroes with forceRefresh success`() = runTest {
+    fun `getAllSuperHeroes with forceRefresh success`() = runTest {
         // Given
         val expected = SuperheroListTestDomain
         coEvery { apiService.getAllSuperHeroes() } returns Response.success(SuperheroListTestEntities)
@@ -53,7 +53,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getAllSuperheroes with forceRefresh failure should throw exception`() = runTest {
+    fun `getAllSuperHeroes with forceRefresh failure should throw exception`() = runTest {
         // Given
         coEvery { apiService.getAllSuperHeroes() } throws RuntimeException("API Error")
         coEvery { superheroDao.getAllSuperHeroes() } returns emptyList()
@@ -66,7 +66,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getAllSuperheroes from cache when fresh`() = runTest {
+    fun `getAllSuperHeroes from cache when fresh`() = runTest {
         // Given
         val expected = SuperheroListTestDomain
         coEvery { superheroDao.getSuperHeroCount() } returns 3
@@ -88,7 +88,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getAllSuperheroes fallback to cache when API fails`() = runTest {
+    fun `getAllSuperHeroes fallback to cache when API fails`() = runTest {
         // Given
         val expected = SuperheroListTestDomain
 
@@ -117,7 +117,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getAllSuperheroes fetch from API when cache stale`() = runTest {
+    fun `getAllSuperHeroes fetch from API when cache stale`() = runTest {
         // Given
         val expected = SuperheroListTestDomain
         coEvery { superheroDao.getSuperHeroCount() } returns 3
@@ -135,7 +135,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getAllSuperheroes failure when API fails and no cache should return failure`() = runTest {
+    fun `getAllSuperHeroes failure when API fails and no cache should return failure`() = runTest {
         // Given
         coEvery { superheroDao.getSuperHeroCount() } returns 0
         coEvery { superheroDao.getAllSuperHeroes() } returns emptyList()
@@ -148,9 +148,9 @@ class SuperHeroesRepositoryImplTest {
         assertThat(result.isFailure).isTrue()
     }
 
-    // searchSuperheroes Tests
+    // searchSuperHeroes Tests
     @Test
-    fun `searchSuperheroes from cache when fresh success`() = runTest {
+    fun `searchSuperHeroes from cache when fresh success`() = runTest {
         // Given
         val query = "super"
         val expected = listOf(SuperheroTestDomain)
@@ -167,7 +167,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `searchSuperheroes failure with blank query should return failure`() = runTest {
+    fun `searchSuperHeroes failure with blank query should return failure`() = runTest {
         // When
         val result = repository.searchSuperHeroes("")
 
@@ -176,7 +176,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `searchSuperheroes failure with too long query should return failure`() = runTest {
+    fun `searchSuperHeroes failure with too long query should return failure`() = runTest {
         // Given
         val longQuery = "a".repeat(MAX_SEARCH_QUERY_LENGTH + 1)
 
@@ -187,9 +187,9 @@ class SuperHeroesRepositoryImplTest {
         assertThat(result.isFailure).isTrue()
     }
 
-    // getSuperheroById Tests
+    // getSuperHeroById Tests
     @Test
-    fun `getSuperheroById from cache success`() = runTest {
+    fun `getSuperHeroById from cache success`() = runTest {
         // Given
         val id = 1
         val expected = SuperheroTestDomain
@@ -204,7 +204,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getSuperheroById failure with invalid id should return failure`() = runTest {
+    fun `getSuperHeroById failure with invalid id should return failure`() = runTest {
         // When
         val result = repository.getSuperHeroById(-1)
 
@@ -213,7 +213,7 @@ class SuperHeroesRepositoryImplTest {
     }
 
     @Test
-    fun `getSuperheroById failure with zero id should return failure`() = runTest {
+    fun `getSuperHeroById failure with zero id should return failure`() = runTest {
         // When
         val result = repository.getSuperHeroById(0)
 

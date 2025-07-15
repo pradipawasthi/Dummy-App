@@ -132,10 +132,5 @@ val StaleSuperheroTestEntities = SuperheroListTestEntities.map {
     it.copy(lastUpdated = STALE_TIMESTAMP)
 }
 
-val FreshSuperheroTestEntities = SuperheroListTestEntities.map {
-    it.copy(lastUpdated = FRESH_TIMESTAMP)
-}
 val SuperheroTestDomain = SuperheroTestEntity.toDomain()
-val BatmanTestDomain = BatmanTestEntity.toDomain()
-val SpiderManTestDomain = SpiderManTestEntity.toDomain()
 val SuperheroListTestDomain = SuperheroListTestEntities.map { it.toDomain() }

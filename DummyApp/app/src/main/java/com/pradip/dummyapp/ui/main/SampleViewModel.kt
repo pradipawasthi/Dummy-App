@@ -1,47 +1,83 @@
-        package com.pradip.dummyapp.ui.main
+package com.pradip.dummyapp.ui.main
 
-        import androidx.lifecycle.ViewModel
-        import androidx.lifecycle.viewModelScope
-        import com.pradip.dummyapp.domain.GetSampleItemsUseCase
-        import com.pradip.dummyapp.domain.SampleItem
-        import dagger.hilt.android.lifecycle.HiltViewModel
-        import kotlinx.coroutines.flow.MutableStateFlow
-        import kotlinx.coroutines.flow.StateFlow
-        import kotlinx.coroutines.flow.asStateFlow
-        import kotlinx.coroutines.flow.launchIn
-        import kotlinx.coroutines.flow.onEach
-        import javax.inject.Inject
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import com.pradip.dummyapp.domain.GetMoviesUseCase
+import com.pradip.dummyapp.domain.Movie
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-        sealed class UiState<out T> {
-            object Loading : UiState<Nothing>()
-            data class Success<T>(val data: T) : UiState<T>()
-            data class Error(val message: String) : UiState<Nothing>()
-        }
+// ScreenUiState defined as before
+sealed class ScreenUiState {
+    object Loading : ScreenUiState()
+    data class Success(val moviesPager: Flow<PagingData<Movie>>) : ScreenUiState()
+    data class Error(val message: String) : ScreenUiState()
+}
 
-        @HiltViewModel
-        class SampleViewModel @Inject constructor(
-            private val getSampleItemsUseCase: GetSampleItemsUseCase
-        ) : ViewModel() {
+@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+@HiltViewModel
+class SampleViewModel @Inject constructor(
+    private val getMoviesUseCase: GetMoviesUseCase
+) : ViewModel() {
 
-            private val _uiState = MutableStateFlow<UiState<List<SampleItem>>>(UiState.Loading)
-            val uiState: StateFlow<UiState<List<SampleItem>>> = _uiState.asStateFlow()
+    // This StateFlow will be updated directly by the TextField's onValueChange
+    private val _internalSearchQuery = MutableStateFlow<String>("") // Start with empty, not null
+    val internalSearchQuery: StateFlow<String> = _internalSearchQuery.asStateFlow()
 
-            init {
-                loadSampleItems()
-            }
+    private val _uiState = MutableStateFlow<ScreenUiState>(ScreenUiState.Loading)
+    val uiState: StateFlow<ScreenUiState> = _uiState.asStateFlow()
 
-            fun loadSampleItems() {
-                _uiState.value = UiState.Loading // Set loading state
-                getSampleItemsUseCase()
-                    .onEach { result ->
-                        _uiState.value = when {
-                            result.isSuccess -> UiState.Success(result.getOrNull() ?: emptyList())
-                            result.isFailure -> UiState.Error(result.exceptionOrNull()?.message ?: "Unknown error")
-                            else -> UiState.Error("Unknown state") // Should not happen with Result
-                        }
+    init {
+        viewModelScope.launch {
+            _internalSearchQuery
+                .onStart { Log.d("SampleViewModel", "Search query flow processing started with initial: '${_internalSearchQuery.value}'") }
+                .debounce(500L) // Increased debounce time for better UX while typing
+                .distinctUntilChanged()
+                .flatMapLatest { query ->
+                    val effectiveQuery = query.trim().takeIf { it.isNotEmpty() } // Null if empty/blank
+                    Log.d("SampleViewModel", "flatMapLatest - Effective query: '$effectiveQuery'")
+                    _uiState.value = ScreenUiState.Loading // Set loading for new search/list
+                    try {
+                        val newPagerFlow = getMoviesUseCase(effectiveQuery).cachedIn(viewModelScope)
+                        flowOf(ScreenUiState.Success(newPagerFlow))
+                    } catch (e: Exception) {
+                        Log.e("SampleViewModel", "Error creating Pager flow for query '$effectiveQuery': ${e.message}", e)
+                        flowOf(ScreenUiState.Error(e.localizedMessage ?: "Failed to load movies"))
                     }
-                    .launchIn(viewModelScope)
-            }
-
+                }
+                .catch { throwable ->
+                    Log.e("SampleViewModel", "Error in search query processing flow: ${throwable.message}", throwable)
+                    _uiState.emit(ScreenUiState.Error(throwable.localizedMessage ?: "An unexpected error occurred"))
+                }
+                .collect { state ->
+                    _uiState.value = state
+                }
         }
-        
+    }
+
+    // Called by the UI's TextField onValueChange
+    fun setSearchQuery(query: String) {
+        _internalSearchQuery.value = query
+        Log.d("SampleViewModel", "Search text updated in ViewModel to: '$query'")
+    }
+
+    // Retry for the current search query
+    fun retryCurrentOperation() {
+        // Re-trigger the flatMapLatest by slightly changing and then restoring the query,
+        // or by having a separate retry signal. For simplicity, force re-evaluation.
+        val currentQuery = _internalSearchQuery.value
+        viewModelScope.launch {
+            // This is a way to force re-emission if the value is the same.
+            // A dedicated retry SharedFlow/StateFlow might be cleaner for complex scenarios.
+            _internalSearchQuery.value = "" // Temporarily change
+            _internalSearchQuery.value = currentQuery // Restore, will trigger if different or re-collect
+        }
+    }
+}

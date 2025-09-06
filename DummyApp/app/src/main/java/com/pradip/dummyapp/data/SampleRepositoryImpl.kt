@@ -18,17 +18,28 @@
             private val apiService: ApiService
         ) : SampleRepository {
 
-            override fun getMoviesPager(): Flow<PagingData<Movie>> { // Assuming Movie is your domain model
+            override fun getMoviesPager(searchQuery: String?): Flow<PagingData<Movie>> { // Accept query
                 return Pager(
                     config = PagingConfig(
-                        pageSize = MoviePagingSource.NETWORK_PAGE_SIZE, // Should be 5 based on your setup
-                        enablePlaceholders = false, // Usually false for network data
-                        // initialLoadSize = MoviePagingSource.NETWORK_PAGE_SIZE * 2, // Optional: can help load more initially
-                        prefetchDistance = MoviePagingSource.NETWORK_PAGE_SIZE / 2 // Optional: how far from the end to trigger next load
+                        pageSize = MoviePagingSource.NETWORK_PAGE_SIZE,
+                        enablePlaceholders = false,
+                        // prefetchDistance = MoviePagingSource.NETWORK_PAGE_SIZE / 2
                     ),
-                    pagingSourceFactory = { MoviePagingSource(apiService) }
+                    pagingSourceFactory = { MoviePagingSource(apiService, searchQuery) } // Pass query to PagingSource
                 ).flow
             }
+
+//            override fun getMoviesPager(): Flow<PagingData<Movie>> { // Assuming Movie is your domain model
+//                return Pager(
+//                    config = PagingConfig(
+//                        pageSize = MoviePagingSource.NETWORK_PAGE_SIZE, // Should be 5 based on your setup
+//                        enablePlaceholders = false, // Usually false for network data
+//                        // initialLoadSize = MoviePagingSource.NETWORK_PAGE_SIZE * 2, // Optional: can help load more initially
+//                        prefetchDistance = MoviePagingSource.NETWORK_PAGE_SIZE / 2 // Optional: how far from the end to trigger next load
+//                    ),
+//                    pagingSourceFactory = { MoviePagingSource(apiService) }
+//                ).flow
+//            }
 //
 //            // In SampleRepositoryImpl.kt
 //            override fun getSampleItems(): Flow<Result<List<SampleItem>>> = flow {

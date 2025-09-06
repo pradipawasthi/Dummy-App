@@ -10,10 +10,11 @@
             suspend fun getSampleData(): SampleResponseDto
 
 
-            @GET("mock/movies_paging") // Placeholder, will be intercepted
+            @GET("mock/movies_paging")
             suspend fun getMovies(
                 @Query("page") page: Int,
-                @Query("page_size") pageSize: Int = MoviePagingSource.NETWORK_PAGE_SIZE
+                @Query("page_size") pageSize: Int,
+                @Query("search_query") searchQuery: String? = null // Added search query parameter
             ): MoviesResponseDto
         }
         

@@ -6,5 +6,5 @@
         interface SampleRepository {
 //            fun getSampleItems(): Flow<Result<List<SampleItem>>>
 
-            fun getMoviesPager(): Flow<PagingData<Movie>>
+            fun getMoviesPager(searchQuery: String?): Flow<PagingData<Movie>>
         }

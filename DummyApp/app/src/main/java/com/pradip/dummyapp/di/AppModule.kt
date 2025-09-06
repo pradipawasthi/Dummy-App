@@ -1,6 +1,7 @@
         package com.pradip.dummyapp.di
 
         import android.content.Context
+        import com.google.gson.Gson
         import com.pradip.dummyapp.data.ApiService
         import com.pradip.dummyapp.data.SampleRepositoryImpl
         import com.pradip.dummyapp.domain.SampleRepository
@@ -22,9 +23,22 @@
 
             @Provides
             @Singleton
-            fun provideMockInterceptor(@ApplicationContext context: Context): MockInterceptor {
-                return MockInterceptor(context)
+            fun provideGson(): Gson {
+                return Gson()
             }
+
+            @Provides
+            @Singleton
+            fun provideMockInterceptor(@ApplicationContext context: Context, gson: Gson): MockInterceptor { // Add gson
+                return MockInterceptor(context, gson)
+            }
+
+// without paging
+//            @Provides
+//            @Singleton
+//            fun provideMockInterceptor(@ApplicationContext context: Context): MockInterceptor {
+//                return MockInterceptor(context)
+//            }
 
             @Provides
             @Singleton

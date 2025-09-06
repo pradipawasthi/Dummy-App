@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Dune",
+      "description": "A mythic and emotionally charged hero's journey.",
+      "imageUrl": "https://image.tmdb.org/t/p/w185/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Spider-Man: Across the Spider-Verse",
+      "description": "Miles Morales catapults across the Multiverse.",
+      "imageUrl": "https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7gcYsL2DCxyiW6WB.jpg"
+    },
+    {
+      "id": 3,
+      "name": "The Shawshank Redemption",
+      "description": "Two imprisoned men bond over a number of years.",
+      "imageUrl": "https://image.tmdb.org/t/p/w185/3h1JZGDhZ8nzxdgvkxha0qBqi05.jpg"
+    }
+  ]
+}

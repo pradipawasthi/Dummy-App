@@ -1,0 +1,142 @@
+{
+  "page": 1,
+  "total_results": 15,
+  "total_pages": 3,
+  "results": [
+    {
+      "id": "m1",
+      "title": "Inception",
+      "release_year": "2010",
+      "overview": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+      "user_score": 88,
+      "genres": ["Action", "Sci-Fi", "Thriller"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+    },
+    {
+      "id": "m2",
+      "title": "The Dark Knight",
+      "release_year": "2008",
+      "overview": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+      "user_score": 90,
+      "genres": ["Action", "Crime", "Drama"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+    },
+    {
+      "id": "m3",
+      "title": "Interstellar",
+      "release_year": "2014",
+      "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+      "user_score": 86,
+      "genres": ["Adventure", "Drama", "Sci-Fi"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+    },
+    {
+      "id": "m4",
+      "title": "Parasite",
+      "release_year": "2019",
+      "overview": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+      "user_score": 85,
+      "genres": ["Comedy", "Drama", "Thriller"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+    },
+    {
+      "id": "m5",
+      "title": "Pulp Fiction",
+      "release_year": "1994",
+      "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+      "user_score": 89,
+      "genres": ["Crime", "Drama"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/d5iIlFn5s0ImszYzBPb8ptCFpiH.jpg"
+    },
+    {
+      "id": "m6",
+      "title": "The Matrix",
+      "release_year": "1999",
+      "overview": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+      "user_score": 87,
+      "genres": ["Action", "Sci-Fi"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"
+    },
+    {
+      "id": "m7",
+      "title": "Forrest Gump",
+      "release_year": "1994",
+      "overview": "The presidencies of Kennedy and Johnson, the Vietnam War, the Watergate scandal and other historical events unfold from the perspective of an Alabama man with an IQ of 75, whose only desire is to be reunited with his childhood sweetheart.",
+      "user_score": 88,
+      "genres": ["Comedy", "Drama", "Romance"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg"
+    },
+    {
+      "id": "m8",
+      "title": "The Lord of the Rings: The Return of the King",
+      "release_year": "2003",
+      "overview": "Aragorn is revealed as the heir to the ancient kings as he, Gandalf and the other members of the broken fellowship struggle to save Gondor from Sauron's forces. Meanwhile, Frodo and Sam take the ring closer to the heart of Mordor, the dark lord's realm.",
+      "user_score": 89,
+      "genres": ["Adventure", "Fantasy", "Action"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg"
+    },
+    {
+      "id": "m9",
+      "title": "Fight Club",
+      "release_year": "1999",
+      "overview": "An insomniac office worker looking for a way to change his life crosses paths with a devil-may-care soap maker and they form an underground fight club that evolves into something much, much more.",
+      "user_score": 88,
+      "genres": ["Drama"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg"
+    },
+    {
+      "id": "m10",
+      "title": "Goodfellas",
+      "release_year": "1990",
+      "overview": "The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito in the Italian-American crime syndicate.",
+      "user_score": 87,
+      "genres": ["Drama", "Crime"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/aKuFiU82s5ISJpGZp7YkQm3L3k4.jpg"
+    },
+    {
+      "id": "m11",
+      "title": "Spirited Away",
+      "release_year": "2001",
+      "overview": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+      "user_score": 86,
+      "genres": ["Animation", "Family", "Fantasy"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"
+    },
+    {
+      "id": "m12",
+      "title": "Saving Private Ryan",
+      "release_year": "1998",
+      "overview": "As U.S. troops storm Omaha Beach on D-Day, a band of soldiers embark on a perilous mission behind enemy lines to retrieve a paratrooper whose three brothers have been killed in action.",
+      "user_score": 86,
+      "genres": ["Drama", "History", "War"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/1SQEhb9Q2855qcFyJcZmkfmcGvf.jpg"
+    },
+    {
+      "id": "m13",
+      "title": "The Green Mile",
+      "release_year": "1999",
+      "overview": "A supernatural tale set on death row in a Southern prison, where gentle giant John Coffey possesses the mysterious power to heal people's ailments. When the cell block's head guard, Paul Edgecomb, recognizes Coffey's miraculous gift, he tries desperately to help stave off the condemned man's execution.",
+      "user_score": 86,
+      "genres": ["Fantasy", "Drama", "Crime"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/velWPhVMQeQKcxggNEU8YmIo52R.jpg"
+    },
+    {
+      "id": "m14",
+      "title": "Gladiator",
+      "release_year": "2000",
+      "overview": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
+      "user_score": 85,
+      "genres": ["Action", "Drama", "Adventure"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg"
+    },
+    {
+      "id": "m15",
+      "title": "WALL·E",
+      "release_year": "2008",
+      "overview": "WALL·E is the last robot left on an Earth that has been overrun with garbage and reporting back to a ship full of humans who have resided in space for centuries. WALL·E encounters a sleek robot named EVE who inspires him to leave Earth and follow her into space.",
+      "user_score": 84,
+      "genres": ["Animation", "Family", "Sci-Fi"],
+      "poster_url": "https://image.tmdb.org/t/p/w342/hbhFnRzzg6ZDmm8YAmxBnQp9दारा.jpg"
+    }
+  ]
+}
